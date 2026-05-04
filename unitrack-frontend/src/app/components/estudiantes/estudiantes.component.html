@@ -1,0 +1,43 @@
+<div class="container">
+  <h1>UniTrack — Gestión de Estudiantes</h1>
+
+  <!-- Formulario -->
+  <div class="card">
+    <h2>Agregar Estudiante</h2>
+    <input [(ngModel)]="nuevoEstudiante.carnet" placeholder="Carnet" />
+    <input [(ngModel)]="nuevoEstudiante.nombre" placeholder="Nombre" />
+    <input [(ngModel)]="nuevoEstudiante.email" placeholder="Email" />
+
+    <div class="modo-insercion">
+      <label>
+        <input type="radio" [(ngModel)]="modoInsercion" value="final" /> Insertar al final
+      </label>
+      <label>
+        <input type="radio" [(ngModel)]="modoInsercion" value="posicion" /> Insertar en posición
+      </label>
+      <input *ngIf="modoInsercion === 'posicion'" [(ngModel)]="posicion" type="number" placeholder="Posición" />
+    </div>
+
+    <button (click)="insertar()">Agregar</button>
+    <button (click)="invertir()">Invertir Lista</button>
+  </div>
+
+  <!-- Visualización lista enlazada -->
+  <div class="card">
+    <h2>Lista de Estudiantes</h2>
+    <div class="lista-visual">
+      <ng-container *ngFor="let est of estudiantes; let last = last">
+        <div class="nodo" (click)="verHistorial(est.carnet)">
+          <div class="nodo-contenido">
+            <strong>{{ est.carnet }}</strong>
+            <span>{{ est.nombre }}</span>
+            <span>{{ est.email }}</span>
+          </div>
+          <button class="btn-eliminar" (click)="$event.stopPropagation(); eliminar(est.carnet)">✕</button>
+        </div>
+        <span *ngIf="!last" class="flecha">→</span>
+      </ng-container>
+      <span *ngIf="estudiantes.length === 0">No hay estudiantes registrados.</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<div class="container">
+  <button (click)="volver()">← Volver</button>
+  <h1>Historial de Inscripciones — {{ carnet }}</h1>
+
+  <!-- Formulario -->
+  <div class="card">
+    <h2>Agregar Inscripción</h2>
+    <input [(ngModel)]="nuevaInscripcion.codigoCurso" placeholder="Código Curso" />
+    <input [(ngModel)]="nuevaInscripcion.nombreCurso" placeholder="Nombre Curso" />
+    <input [(ngModel)]="nuevaInscripcion.semestre" placeholder="Semestre (ej: 2024-1)" />
+    <input [(ngModel)]="nuevaInscripcion.nota" type="number" placeholder="Nota" />
+    <button (click)="agregar()">Agregar</button>
+  </div>
+
+  <!-- Botones ordenar -->
+  <div class="card">
+    <button (click)="ordenarPorNota()">Ordenar por Nota</button>
+    <button (click)="ordenarPorSemestre()">Ordenar por Semestre</button>
+  </div>
+
+  <!-- Visualización DLL -->
+  <div class="card">
+    <h2>Historial</h2>
+    <div class="lista-visual">
+      <ng-container *ngFor="let ins of historial; let i = index; let last = last">
+        <div class="nodo" [class.activo]="i === indiceActual">
+          <div class="nodo-contenido">
+            <strong>{{ ins.codigoCurso }}</strong>
+            <span>{{ ins.nombreCurso }}</span>
+            <span>Semestre: {{ ins.semestre }}</span>
+            <span>Nota: {{ ins.nota }}</span>
+          </div>
+          <button class="btn-eliminar" (click)="eliminar(ins.codigoCurso)">✕</button>
+        </div>
+        <span *ngIf="!last" class="flecha">↔</span>
+      </ng-container>
+      <span *ngIf="historial.length === 0">No hay inscripciones.</span>
+    </div>
+
+    <!-- Navegación -->
+    <div class="navegacion" *ngIf="historial.length > 0">
+      <button (click)="anterior()">← Anterior</button>
+      <span>{{ indiceActual + 1 }} / {{ historial.length }}</span>
+      <button (click)="siguiente()">Siguiente →</button>
+    </div>
+  </div>
+</div>
